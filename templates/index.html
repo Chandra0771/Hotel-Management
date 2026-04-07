@@ -382,9 +382,9 @@
     <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
 
     <div class="field">
-      <label>💰 Rate / Day ($)</label>
+      <label>💰 Rate / Day (₹)</label>
       <div class="rate-row">
-        <input id="inp-rate" type="number" min="1" value="150">
+        <input id="inp-rate" type="number" min="1" value="799">
         <button class="btn-set" onclick="setRate()">Set</button>
       </div>
     </div>
@@ -491,7 +491,7 @@
     document.getElementById('stat-total').textContent    = d.stats.total;
     document.getElementById('stat-reserved').textContent = d.stats.reserved;
     document.getElementById('stat-checkin').textContent  = d.stats.checked_in;
-    document.getElementById('stat-revenue').textContent  = '$' + d.stats.revenue.toLocaleString();
+    document.getElementById('stat-revenue').textContent  = '₹' + d.stats.revenue.toLocaleString('en-IN');
     document.getElementById('inp-rate').value            = d.rate;
 
     // Room grid
@@ -524,7 +524,7 @@
 
   async function setRate() {
     const r = await api('/api/rate', {rate: document.getElementById('inp-rate').value});
-    if (r.ok) { toast('Rate updated to $' + r.rate + '/day', 'success'); refresh(); }
+    if (r.ok) { toast('Rate updated to ₹' + r.rate + '/day', 'success'); refresh(); }
     else toast(r.error, 'error');
   }
 
@@ -558,8 +558,8 @@
       <tr><td>Guest</td><td>${cust.name}</td></tr>
       <tr><td>Room</td><td>${cust.room}</td></tr>
       <tr><td>Days</td><td>${cust.days}</td></tr>
-      <tr><td>Rate</td><td>$${state.rate}/day</td></tr>`;
-    document.getElementById('billTotal').textContent = 'Total  :  $' + total.toLocaleString();
+      <tr><td>Rate</td><td>₹${state.rate}/day</td></tr>`;
+    document.getElementById('billTotal').textContent = 'Total  :  ₹' + total.toLocaleString('en-IN');
     document.getElementById('checkoutModal').classList.add('open');
   }
 
@@ -567,7 +567,7 @@
     if (!pendingRoom) return;
     const r = await api('/api/checkout', {room: pendingRoom});
     closeModal();
-    if (r.ok) { toast(`${r.name} checked out. Bill: $${r.bill.toLocaleString()}`, 'success'); clearForm(); refresh(); }
+    if (r.ok) { toast(`${r.name} checked out. Bill: ₹${r.bill.toLocaleString('en-IN')}`, 'success'); clearForm(); refresh(); }
     else toast(r.error, 'error');
   }
 

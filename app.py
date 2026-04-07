@@ -6,7 +6,7 @@ app.secret_key = "grandpalace-secret-2024"
 
 # In-memory store (resets on server restart — fine for demo)
 customers = []
-rate_per_day = 150
+rate_per_day = 799
 
 STATUS_RESERVED   = "Reserved"
 STATUS_CHECKED_IN = "Checked-In"
